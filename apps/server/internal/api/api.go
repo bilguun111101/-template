@@ -1,7 +1,8 @@
-package app
+package api
 
 import (
-	"template/public/model"
+	"template/internal/app"
+	"template/internal/domain"
 
 	"github.com/gorilla/mux"
 )
@@ -17,24 +18,24 @@ type Routes struct {
 }
 
 type API struct {
-	srv *Server
+	srv *app.Server
 	BaseRoutes *Routes
 }
 
-func Init(srv *Server) (*API, error) {
+func Init(srv *app.Server) (*API, error) {
 	api := &API{
 		srv: srv,
 		BaseRoutes: &Routes{},
 	}
 
 	api.BaseRoutes.Root = srv.Router
-	api.BaseRoutes.APIRoot = srv.Router.PathPrefix(model.APIURLSuffix).Subrouter()	
+	api.BaseRoutes.APIRoot = srv.Router.PathPrefix(domain.APIURLSuffix).Subrouter()	
 
 	api.BaseRoutes.User = api.BaseRoutes.APIRoot.PathPrefix("/user").Subrouter()
 	api.BaseRoutes.Users = api.BaseRoutes.APIRoot.PathPrefix("/users").Subrouter()
 	api.BaseRoutes.RateLimit = api.BaseRoutes.APIRoot.PathPrefix("/rate-limit").Subrouter()
 
-	api.InitUser()
+	// api.InitUser()
 
 	return api, nil
 }

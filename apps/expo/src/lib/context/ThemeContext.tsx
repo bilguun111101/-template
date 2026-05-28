@@ -1,6 +1,7 @@
 import React from "react";
 import { TextStyle, ViewStyle } from "react-native";
 import { darkTheme, defaultTheme, dimTheme } from "../themes";
+import { ThemeName } from "#/alf/types";
 
 export type ColorScheme = "dark" | "light";
 export type PaletteColorName =
@@ -21,7 +22,7 @@ export type PaletteColor = {
 };
 export type Palette = Record<PaletteColorName, PaletteColor>;
 
-export enum THEME_NAMES {
+export enum ThemeEnum {
   LIGHT = "light",
   DIM = "dim",
   PRIMARY = "primary",
@@ -86,7 +87,7 @@ export interface Theme {
 
 export interface ThemeProviderProps {
   children?: React.ReactNode;
-  theme: THEME_NAMES;
+  theme: ThemeName;
 }
 
 export const ThemeContext = React.createContext<Theme>(defaultTheme);
@@ -94,13 +95,13 @@ ThemeContext.displayName = "ThemeContext";
 
 export const useTheme = () => React.useContext(ThemeContext);
 
-function getTheme(theme: THEME_NAMES) {
+function getTheme(theme: ThemeName) {
   switch (theme) {
-    case THEME_NAMES.LIGHT:
+    case "light":
       return defaultTheme;
-    case THEME_NAMES.DIM:
+    case "dim":
       return dimTheme;
-    case THEME_NAMES.DARK:
+    case "dark":
       return darkTheme;
     default:
       return defaultTheme;

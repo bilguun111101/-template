@@ -1,4 +1,4 @@
-package app
+package api
 
 import (
 	"net/http"
@@ -6,6 +6,7 @@ import (
 
 func (api *API) InitUser() {
 	// api.BaseRoutes.Users.Handle("", createUser).Methods(http.MethodPost)
+	// api.BaseRoutes.Users.Handle("", )
 	
 }
 

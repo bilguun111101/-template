@@ -1,11 +1,9 @@
 package commands
 
-import (
-	"template/public/model"
-)
+import "template/internal/domain"
 
-func loadCustomDefaults() (*model.Config, error) {
-	customDefaults := &model.Config{}
+func loadCustomDefaults() (*domain.Config, error) {
+	customDefaults := &domain.Config{}
 
 	return customDefaults, nil
 }
