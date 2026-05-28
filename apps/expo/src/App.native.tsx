@@ -5,10 +5,28 @@ import * as SplashScreen from "expo-splash-screen";
 import * as SystemUI from "expo-system-ui";
 import * as ScreenOrientation from "expo-screen-orientation";
 
-import { StatusBar } from "expo-status-bar";
-import { StyleSheet, Text, View } from "react-native";
+import { Text, View } from "react-native";
 import { getLocales } from "#/logger/deviceLocales";
 import { IS_ANDROID, IS_IOS } from "./env/common";
+import { QueryProvider, timeout } from "#/lib";
+import { s } from "#/lib/styles";
+import { GestureHandlerRootView } from "react-native-gesture-handler";
+import { ThemeProvider } from "#/lib/context";
+import I18nProvider from "#/locale/i18nProvider";
+import { uesColorModeTheme } from "#/alf/util/use-color-mode-theme";
+import {
+  initialWindowMetrics,
+  SafeAreaProvider,
+} from "react-native-safe-area-context";
+import * as Sentry from "@sentry/react-native";
+import React from "react";
+import { Splash } from "#/components/Splash";
+import { init as initPersistedState } from "#/state/persisted";
+import { Provider as SessionProvider } from "#/state/session";
+import { KeyboardControllerProvider } from "#/lib/hooks";
+
+import { Provider as ShellStateProvider } from "#/state/shell";
+import { GlobalGestureEventsProvider } from "#/state/global-gesture-events";
 
 SplashScreen.preventAutoHideAsync();
 if (IS_IOS) SystemUI.setBackgroundColorAsync("black");
@@ -17,22 +35,60 @@ if (IS_ANDROID) {
   ScreenOrientation.lockAsync(ScreenOrientation.OrientationLock.PORTRAIT_UP);
 }
 
-export default function App() {
-  console.log("function: ", process.env);
+function InnerApp() {
   getLocales();
+  const theme = uesColorModeTheme();
+  const [isReady, setIsReady] = React.useState(false);
+  React.useEffect(() => {
+    const _timeout = timeout(() => {
+      setIsReady(true);
+      console.log("timeout");
+    }, 4000);
+    return () => {
+      clearTimeout(_timeout);
+    };
+  }, []);
   return (
-    <View style={styles.container}>
-      <Text>Mobile up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <ThemeProvider theme={theme}>
+      <Splash isReady={isReady}>
+        <React.Fragment>
+          <QueryProvider>
+            <GestureHandlerRootView style={s.h100pct}>
+              <GlobalGestureEventsProvider>
+                <View style={[s.alignCenter, s.justifyCenter, s.flex1]}>
+                  <Text style={s.blue1}>HELLO WORLD</Text>
+                </View>
+              </GlobalGestureEventsProvider>
+            </GestureHandlerRootView>
+          </QueryProvider>
+        </React.Fragment>
+      </Splash>
+    </ThemeProvider>
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: "#fff",
-    alignItems: "center",
-    justifyContent: "center",
-  },
-});
+function App() {
+  const [isReady, setIsReady] = React.useState(false);
+
+  React.useEffect(() => {
+    Promise.all([initPersistedState()]).then(() => setIsReady(true));
+  }, []);
+
+  if (!isReady) return null;
+
+  return (
+    // <SessionProvider>
+    <KeyboardControllerProvider>
+      <I18nProvider>
+        <ShellStateProvider>
+          <SafeAreaProvider initialMetrics={initialWindowMetrics}>
+            <InnerApp />
+          </SafeAreaProvider>
+        </ShellStateProvider>
+      </I18nProvider>
+    </KeyboardControllerProvider>
+    // </SessionProvider>
+  );
+}
+
+export default Sentry.wrap(App);

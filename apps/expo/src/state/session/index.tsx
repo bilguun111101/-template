@@ -19,7 +19,7 @@ export function Provider({ children }: React.PropsWithChildren<{}>) {
   const cancelPendingTask = useOneTaskAtATime();
   //   const [] = React.useReducer()
 
-  return <StateContext.Provider value={}>{children}</StateContext.Provider>;
+  return <StateContext.Provider value={{}}>{children}</StateContext.Provider>;
 }
 
 function useOneTaskAtATime() {

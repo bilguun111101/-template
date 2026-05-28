@@ -3,6 +3,7 @@ package commands
 import (
 	"os"
 	"runtime/debug"
+	"template/internal/api"
 	"template/internal/app"
 
 	"github.com/spf13/cobra"
@@ -37,7 +38,7 @@ func runServer(interruptChan chan os.Signal) error {
 		}
 	}()
 
-	app.Init(server)
+	api.Init(server)
 
 	err = server.Start()
 	if err != nil {

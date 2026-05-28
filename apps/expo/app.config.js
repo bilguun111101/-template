@@ -14,6 +14,8 @@ module.exports = () => {
     icon: "./assets/icon.png",
     scheme: "aris",
 
+    newArchEnabled: true,
+
     splash: {
       image: "./assets/splash.png",
       resizeMode: "contain",

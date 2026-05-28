@@ -47,8 +47,21 @@ export async function write<K extends keyof Schema>(
   });
   writeToStorage(_state);
 }
-
 write satisfies PersistedApi["write"];
+
+export function onUpdate<K extends keyof Schema>(
+  key: K,
+  cb: (v: Schema[K]) => void,
+): () => void {
+  const listener = () => cb(get(key));
+  _emitter.addListener("update", listener);
+  _emitter.addListener("update:" + key, listener);
+  return () => {
+    _emitter.removeListener("update", listener);
+    _emitter.removeListener("update:" + key, listener);
+  };
+}
+onUpdate satisfies PersistedApi["onUpdate"];
 
 function writeToStorage(value: Schema) {
   const rawData = tryStringfy(value);
