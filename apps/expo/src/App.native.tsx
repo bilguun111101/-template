@@ -5,6 +5,8 @@ import * as SplashScreen from "expo-splash-screen";
 import * as SystemUI from "expo-system-ui";
 import * as ScreenOrientation from "expo-screen-orientation";
 
+import { RootSiblingParent } from "react-native-root-siblings";
+
 import { Text, View } from "react-native";
 import { getLocales } from "#/logger/deviceLocales";
 import { IS_ANDROID, IS_IOS } from "./env/common";
@@ -22,8 +24,8 @@ import * as Sentry from "@sentry/react-native";
 import React from "react";
 import { Splash } from "#/components/Splash";
 import { init as initPersistedState } from "#/state/persisted";
-import { Provider as SessionProvider } from "#/state/session";
 import { KeyboardControllerProvider } from "#/lib/hooks";
+import { Provider as PrefsStateProvider } from "#/state/preferences";
 
 import { Provider as ShellStateProvider } from "#/state/shell";
 import { GlobalGestureEventsProvider } from "#/state/global-gesture-events";
@@ -51,17 +53,19 @@ function InnerApp() {
   return (
     <ThemeProvider theme={theme}>
       <Splash isReady={isReady}>
-        <React.Fragment>
-          <QueryProvider>
-            <GestureHandlerRootView style={s.h100pct}>
-              <GlobalGestureEventsProvider>
-                <View style={[s.alignCenter, s.justifyCenter, s.flex1]}>
-                  <Text style={s.blue1}>HELLO WORLD</Text>
-                </View>
-              </GlobalGestureEventsProvider>
-            </GestureHandlerRootView>
-          </QueryProvider>
-        </React.Fragment>
+        <RootSiblingParent>
+          <React.Fragment>
+            <QueryProvider>
+              <GestureHandlerRootView style={s.h100pct}>
+                <GlobalGestureEventsProvider>
+                  <View style={[s.alignCenter, s.justifyCenter, s.flex1]}>
+                    <Text style={s.blue1}>HELLO WORLD</Text>
+                  </View>
+                </GlobalGestureEventsProvider>
+              </GestureHandlerRootView>
+            </QueryProvider>
+          </React.Fragment>
+        </RootSiblingParent>
       </Splash>
     </ThemeProvider>
   );
@@ -79,13 +83,15 @@ function App() {
   return (
     // <SessionProvider>
     <KeyboardControllerProvider>
-      <I18nProvider>
-        <ShellStateProvider>
-          <SafeAreaProvider initialMetrics={initialWindowMetrics}>
-            <InnerApp />
-          </SafeAreaProvider>
-        </ShellStateProvider>
-      </I18nProvider>
+      <PrefsStateProvider>
+        <I18nProvider>
+          <ShellStateProvider>
+            <SafeAreaProvider initialMetrics={initialWindowMetrics}>
+              <InnerApp />
+            </SafeAreaProvider>
+          </ShellStateProvider>
+        </I18nProvider>
+      </PrefsStateProvider>
     </KeyboardControllerProvider>
     // </SessionProvider>
   );
