@@ -6,6 +6,7 @@ import "@formatjs/intl-pluralrules/locale-data/en";
 import "@formatjs/intl-numberformat/locale-data/en";
 import "@formatjs/intl-displaynames/locale-data/en";
 
+// @ts-ignore
 import defaultLocale from "date-fns/locale/en-US";
 import { i18n } from "@lingui/core";
 import { APP_LANGUAGE_TYPES } from "./languages";
@@ -19,8 +20,9 @@ import { messages as messagesRu } from "#/locale/locales/ru/messages";
 import { messages as messagesZhCN } from "#/locale/locales/zh-CN/messages";
 import { messages as messagesZhTW } from "#/locale/locales/zh-TW/messages";
 import { messages as messagesEs } from "#/locale/locales/es/messages";
-import { useEffect, useState } from "react";
+import React from "react";
 import { sanitizeAppLanguageSetting } from "./helpers";
+import { useLanguagePrefs } from "#/state/preferences";
 
 /**
  * We do a dynamic import of just the catalog that we need
@@ -144,14 +146,9 @@ export async function dynamicActivate(locale: APP_LANGUAGE_TYPES) {
   }
 }
 
-// export function useLocaleLanguage() {
-//   const [dateLocale, setDateLocale] = useState(defaultLocale);
-
-//   useEffect(() => {
-//     dynamicActivate(sanitizeAppLanguageSetting(appLanguage)).then((locale) => {
-//       setDateLocale(locale || defaultLocale);
-//     });
-//   }, []);
-
-//   return dateLocale;
-// }
+export function useLocaleLanguage() {
+  const { appLanguage } = useLanguagePrefs();
+  React.useEffect(() => {
+    dynamicActivate(sanitizeAppLanguageSetting(appLanguage));
+  }, [appLanguage]);
+}

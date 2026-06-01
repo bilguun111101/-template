@@ -20,8 +20,10 @@ This Turborepo includes the following packages/apps:
 - `api`: another [GIN](http://gin-gonic.com/en/docs/) app
 - `worker`: another [GIN](https://nextjs.org/) app
 - `@template/ui`: a stub React component library shared by both `expo` and `scale to admin web, etc` applications
-- `@template/eslint-config`: `eslint` configurations (includes `eslint-config-next` and `eslint-config-prettier`)
+- `@template/eslint-config`: `eslint` configurations (includes `eslint-config-next` and
+  `eslint-config-prettier`)
 - `@template/typescript-config`: `tsconfig.json`s used throughout the monorepo
+- `@template/protocol`: `protocol`'s used throughout the backend -> client's type safe, validation, token management bridge.
 
 Each package/app is 100% [TypeScript](https://www.typescriptlang.org/).
 

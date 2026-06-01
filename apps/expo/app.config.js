@@ -14,6 +14,8 @@ module.exports = () => {
     icon: "./assets/icon.png",
     scheme: "aris",
 
+    jsEngine: "hermes",
+
     newArchEnabled: true,
 
     splash: {
