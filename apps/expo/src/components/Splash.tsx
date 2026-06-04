@@ -1,10 +1,9 @@
-import { View, Text, AccessibilityInfo } from "react-native";
+import { AccessibilityInfo } from "react-native";
 import React from "react";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { uesColorModeTheme } from "#/alf/util/use-color-mode-theme";
 import { ThemeEnum } from "#/lib/context";
 import * as SplashScreen from "expo-splash-screen";
-import { s } from "#/lib/styles";
 import Animated, {
   Easing,
   interpolate,
@@ -13,6 +12,8 @@ import Animated, {
   useSharedValue,
   withTiming,
 } from "react-native-reanimated";
+import { View, YStack } from "tamagui";
+import { AnimatedView } from "./Tamagui";
 
 export function Splash({
   children,
@@ -89,15 +90,15 @@ export function Splash({
   }, []);
 
   return (
-    <View style={s.flex1} onLayout={onLayout}>
+    <YStack flex={1} onLayout={onLayout}>
       {!isAnimationComplete && <></>}
       {isReady && (
-        <>
-          <Animated.View style={[s.flex1, appAnimation]}>
+        <React.Fragment>
+          <AnimatedView style={appAnimation} flex={1}>
             {children}
-          </Animated.View>
-        </>
+          </AnimatedView>
+        </React.Fragment>
       )}
-    </View>
+    </YStack>
   );
 }
