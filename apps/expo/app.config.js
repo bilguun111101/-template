@@ -51,6 +51,7 @@ module.exports = () => {
       "expo-image",
       "expo-build-properties",
       "expo-quick-actions",
+      "expo-router",
     ],
 
     extra: {

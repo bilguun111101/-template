@@ -11,6 +11,8 @@ import { Splash } from "#/components/Splash";
 import { QueryProvider, timeout } from "#/lib";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 
+import * as Sentry from "@sentry/react-native";
+
 import { init as initPersistedState } from "#/state/persisted";
 import { Provider as OnboardingProvider } from "#/state/shell/onboarding";
 import { Provider as PrefsStateProvider } from "#/state/preferences";
@@ -49,7 +51,7 @@ function InnerApp() {
   );
 }
 
-export default function App() {
+function App() {
   const [isReady, setIsReady] = React.useState(false);
 
   React.useEffect(() => {
@@ -72,6 +74,8 @@ export default function App() {
     </KeyboardControllerProvider>
   );
 }
+
+export default Sentry.wrap(App);
 
 const styles = StyleSheet.create({
   container: {

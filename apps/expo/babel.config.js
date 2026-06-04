@@ -18,7 +18,7 @@ module.exports = function (api) {
     ],
     plugins: [
       "@lingui/babel-plugin-lingui-macro",
-      ["babel-plugin-react-compiler", { target: "19" }],
+      // ["babel-plugin-react-compiler", { target: "19" }],
       [
         "module:react-native-dotenv",
         {
@@ -33,6 +33,13 @@ module.exports = function (api) {
         },
       ],
       [
+        "@tamagui/babel-plugin",
+        {
+          config: "./tamagui.config.ts",
+          components: ["tamagui"],
+        },
+      ],
+      [
         "module-resolver",
         {
           alias: {
@@ -44,7 +51,6 @@ module.exports = function (api) {
       ],
       "react-native-reanimated/plugin", // NOTE: this plugin MUST be last
     ],
-    plugins: ["@lingui/babel-plugin-lingui-macro"],
     env: {
       production: {
         plugins: ["transform-remove-console"],
